@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Scroll‑Triggered Storytelling</title>
+  <style>
+    * {margin:0; padding:0; box-sizing:border-box;}
+    body {
+      font-family: "Inter", sans-serif;
+      background:#000;
+      color:#fff;
+      overflow-x:hidden;
+    }
+
+    section {
+      min-height:100vh;
+      padding:120px 10%;
+      display:flex;
+      flex-direction:column;
+      justify-content:center;
+      position:relative;
+    }
+
+    /* Fade + float animation */
+    .reveal {
+      opacity:0;
+      transform:translateY(80px);
+      transition:all 1.2s ease;
+    }
+    .reveal.show {
+      opacity:1;
+      transform:translateY(0);
+    }
+
+    /* Scene styling */
+    .scene-title {
+      font-size:68px;
+      font-weight:800;
+      margin-bottom:20px;
+    }
+    .scene-text {
+      font-size:22px;
+      opacity:.85;
+      max-width:680px;
+      line-height:1.5;
+    }
+
+    /* Sticky image / element */
+    .sticky-media {
+      position:sticky;
+      top:0;
+      height:100vh;
+      width:100%;
+      overflow:hidden;
+    }
+
+    .sticky-media img {
+      width:100%;
+      height:100%;
+      object-fit:cover;
+      filter:brightness(60%);
+      transform:scale(1.3);
+      transition:transform 1.2s ease;
+    }
+
+    .img-active {
+      transform:scale(1);
+    }
+
+    /* Final CTA */
+    .cta {
+      padding:160px 10%;
+      text-align:center;
+    }
+    .cta h2 {
+      font-size:54px;
+      margin-bottom:28px;
+    }
+    .cta button {
+      padding:16px 38px;
+      background:none;
+      border:3px solid #fff;
+      font-size:22px;
+      cursor:pointer;
+      transition:.3s ease;
+    }
+    .cta button:hover {
+      background:#fff;
+      color:#000;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- SCENE 1 — INTRO -->
+  <section>
+    <div class="reveal">
+      <h1 class="scene-title">Your Story Begins</h1>
+      <p class="scene-text">Every journey has a beginning. Scroll to reveal how your brand, project, or idea evolves through cinematic storytelling.</p>
+    </div>
+  </section>
+
+  <!-- SCENE 2 — STICKY IMAGE -->
+  <div class="sticky-media">
+    <img id="heroImage" src="https://images.unsplash.com/photo-1501785888041-af3ef285b470" />
+  </div>
+  <section>
+    <div class="reveal">
+      <h1 class="scene-title">The First Step</h1>
+      <p class="scene-text">This is where you introduce your first milestone — an idea, a prototype, a vision. As the image comes into focus, your story gains clarity.</p>
+    </div>
+  </section>
+
+  <!-- SCENE 3 -->
+  <section>
+    <div class="reveal">
+      <h1 class="scene-title">Building Momentum</h1>
+      <p class="scene-text">Every frame of your journey brings new challenges and breakthroughs. Use this area to highlight key projects or accomplishments.</p>
+    </div>
+  </section>
+
+  <!-- SCENE 4 -->
+  <section>
+    <div class="reveal">
+      <h1 class="scene-title">Transformation</h1>
+      <p class="scene-text">Your story reaches its turning point. Highlight growth, evolution, or major milestones that shaped your path.</p>
+    </div>
+  </section>
+
+  <!-- FINAL CTA -->
+  <div class="cta reveal">
+    <h2>Ready to Tell Your Story?</h2>
+    <button onclick="alert('Contact: story@example.com')">Contact Me</button>
+  </div>
+
+  <script>
+    /* REVEAL ON SCROLL */
+    const reveals = document.querySelectorAll('.reveal');
+
+    function handleReveal() {
+      const trigger = window.innerHeight * 0.88;
+      reveals.forEach(el => {
+        const rect = el.getBoundingClientRect().top;
+        if (rect < trigger) el.classList.add('show');
+      });
+    }
+
+    /* STICKY IMAGE ZOOM EFFECT */
+    const heroImage = document.getElementById('heroImage');
+    function handleImage() {
+      const rect = heroImage.getBoundingClientRect().top;
+      if (rect > -100 && rect < window.innerHeight * 0.7) {
+        heroImage.classList.add('img-active');
+      }
+    }
+
+    window.addEventListener('scroll', () => {
+      handleReveal();
+      handleImage();
+    });
+
+    window.addEventListener('load', () => {
+      handleReveal();
+      handleImage();
+    });
+  </script>
+
+</body>
+</html>
